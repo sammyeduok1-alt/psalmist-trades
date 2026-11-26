@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b111b"><meta name="description" content="Psalmist Trades — live charts, manual trade analysis and AI trading assistant.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>Psalmist Trades</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--panel:#121c29;--panel2:#182536;--line:#2a3a4d;--txt:#edf3fa;--muted:#91a3b8;--gold:#d9ad68;--green:#31c795;--red:#ef747c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid var(--line);background:#0e1722}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#edcf91,#9c6d36);display:grid;place-items:center;color:#101722;font-weight:900;font-size:21px}.brand b{letter-spacing:.1em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.17em;margin-top:2px}
+.status{font-size:11px;color:var(--muted)}main{max-width:1450px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar select,.toolbar button,button,input,textarea{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 11px}button{cursor:pointer;min-height:40px}button.primary{background:var(--gold);color:#111923;border:0;font-weight:750}button:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.charttop{padding:12px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.chartframe{height:520px;background:#0e1722}.chartframe iframe{width:100%;height:100%;border:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.box{padding:14px}.box h3,.side h3{font-size:13px;margin:0 0 12px}.muted{color:var(--muted);font-size:11px;line-height:1.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:100px}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%;min-width:0}.result{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);line-height:1.6}.positive{color:var(--green)}.negative{color:var(--red)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:11px;border:1px solid var(--line);background:var(--panel2);padding:7px 9px;border-radius:7px}
+aside{display:flex;flex-direction:column;gap:12px}.side{padding:14px}.chat{height:430px;display:flex;flex-direction:column}.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:96%;white-space:pre-wrap;line-height:1.48;padding:10px;border-radius:10px;background:var(--panel2);font-size:13px}.bubble.me{align-self:flex-end;background:#263b50}.chatform{border-top:1px solid var(--line);padding:10px;display:flex;gap:7px}.chatform input{min-width:0;flex:1}.watch{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.watch:last-child{border:0}
+.journal-list{max-height:190px;overflow:auto;margin-top:10px}.trade{padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.disclaimer{margin:12px 0 0;padding:10px;border:1px solid #59492f;background:#241f18;border-radius:9px;color:#e4c995;font-size:11px;line-height:1.5}
+@media(max-width:980px){main{grid-template-columns:1fr;padding:11px}.chartframe{height:440px}.chat{height:350px}}
+@media(max-width:540px){header{padding:11px}.status{width:100%}.chartframe{height:390px}.grid2{grid-template-columns:1fr}.toolbar select{flex:1}.brand b{font-size:13px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">P</div><div><b>PSALMIST TRADES</b><small>MARKET INTELLIGENCE</small></div></div><div class="status" id="netstatus">● Checking connection…</div></header>
+<main>
+<section>
+ <div class="toolbar">
+  <select id="symbol" aria-label="Market">
+   <option value="OANDA:XAUUSD">XAUUSD · Gold</option><option value="OANDA:EURUSD">EURUSD</option><option value="OANDA:GBPUSD">GBPUSD</option><option value="OANDA:USDJPY">USDJPY</option><option value="BINANCE:BTCUSDT">BTCUSDT</option><option value="BINANCE:ETHUSDT">ETHUSDT</option>
+  </select>
+  <select id="interval" aria-label="Chart timeframe"><option value="1">1m</option><option value="5">5m</option><option value="15" selected>15m</option><option value="30">30m</option><option value="60">1H</option><option value="240">4H</option><option value="D">1D</option><option value="W">1W</option></select>
+  <button id="reload">Refresh chart</button>
+ </div>
+ <div class="panel"><div class="charttop"><b id="charttitle">XAUUSD · Live chart</b><span class="muted">Chart feed and availability depend on TradingView/provider</span></div><div class="chartframe"><iframe id="tvchart" title="Interactive TradingView market chart" allowfullscreen loading="eager"></iframe></div></div>
+ <div class="grid2">
+  <div class="panel box">
+   <h3>Manual trade calculator</h3>
+   <div class="row">
+    <div class="field"><label>Account balance</label><input id="balance" type="number" min="0" step="any" value="1000"></div>
+    <div class="field"><label>Risk (%)</label><input id="risk" type="number" min="0.01" max="100" step="any" value="1"></div>
+   </div>
+   <div class="row" style="margin-top:9px">
+    <div class="field"><label>Entry price</label><input id="entry" type="number" step="any" placeholder="e.g. 2350"></div>
+    <div class="field"><label>Stop loss</label><input id="stop" type="number" step="any" placeholder="e.g. 2340"></div>
+    <div class="field"><label>Take profit</label><input id="target" type="number" step="any" placeholder="e.g. 2370"></div>
+   </div>
+   <button class="primary" id="calc" style="margin-top:10px;width:100%">Calculate risk & reward</button>
+   <div class="result" id="calcresult" aria-live="polite">Enter your levels to calculate risk amount, reward amount and risk-to-reward ratio.</div>
+   <p class="muted">Position size is not calculated because pip/contract value differs by instrument and broker. Confirm contract specifications with your broker.</p>
+  </div>
+  <div class="panel box">
+   <h3>Technical analysis workspace</h3>
+   <p class="muted">Use the chart's drawing toolbar to mark your own levels and zones. Select indicators from the chart's Indicators menu.</p>
+   <div class="chips"><span class="chip">RSI</span><span class="chip">MACD</span><span class="chip">EMA / SMA</span><span class="chip">Bollinger Bands</span><span class="chip">Volume</span><span class="chip">Support / Resistance</span><span class="chip">Trendlines</span><span class="chip">Fibonacci</span><span class="chip">BOS / CHoCH</span><span class="chip">FVG</span></div>
+   <div class="field" style="margin-top:12px"><label>Your chart observations (sent to AI with the selected symbol/timeframe)</label><textarea id="observations" rows="4" placeholder="Example: Price is making higher highs. It has returned to a demand zone…"></textarea></div>
+   <button id="sendanalysis" class="primary" style="margin-top:8px;width:100%">Ask AI to review my notes</button>
+  </div>
+ </div>
+ <div class="panel box" style="margin-top:12px">
+  <h3>Trade journal</h3><div class="row"><div class="field"><label>Market</label><input id="jmarket" value="XAUUSD"></div><div class="field"><label>Direction</label><select id="jdirection"><option>Buy</option><option>Sell</option></select></div><div class="field"><label>Result (P/L)</label><input id="jresult" type="number" step="any" placeholder="e.g. 25 or -10"></div><button id="savejournal" class="primary">Save trade</button></div>
+  <div class="journal-list" id="journal"></div><p class="muted">Journal entries are stored in this browser on this device only.</p>
+ </div>
+</section>
+<aside>
+ <div class="panel side"><h3>Watchlist</h3><div class="watch"><b>XAUUSD</b><span class="muted">Gold / USD</span></div><div class="watch"><b>EURUSD</b><span class="muted">Euro / USD</span></div><div class="watch"><b>GBPUSD</b><span class="muted">Pound / USD</span></div><div class="watch"><b>BTCUSDT</b><span class="muted">Bitcoin / USDT</span></div><div class="watch"><b>ETHUSDT</b><span class="muted">Ethereum / USDT</span></div><p class="muted">Choose a market in the selector to load its chart.</p></div>
+ <div class="panel"><div class="side"><h3>AI Trading Assistant</h3><div class="muted">Online AI chat · asks about market concepts or your analysis. AI API connection required.</div></div>
+  <div class="chat"><div class="chatlog" id="chatlog" aria-live="polite"><div class="bubble">Welcome to Psalmist Trades. I can help explain trading concepts and review the market notes you provide. Once your server has an AI API key configured, this chat will answer online.</div></div>
+   <form class="chatform" id="chatform"><input id="chatinput" placeholder="Ask about a setup, RSI, structure…" aria-label="Message AI assistant"><button class="primary">Send</button></form>
+  </div>
+ </div>
+ <div class="disclaimer"><b>Important:</b> Live chart is embedded from TradingView. The AI can only analyse data and observations supplied to it; this starter version does not yet read the live chart's internal price feed or automatically generate verified entry signals. Trading involves risk. No signal is guaranteed.</div>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function chartURL(){const s=$('symbol').value,i=$('interval').value;return 'https://www.tradingview.com/widgetembed/?frameElementId=psalmist_tv&symbol='+encodeURIComponent(s)+'&interval='+encodeURIComponent(i)+'&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=%5B%5D&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&allow_symbol_change=1&details=1&hotlist=1&calendar=1&locale=en';}
+function loadChart(){ $('tvchart').src=chartURL();$('charttitle').textContent=$('symbol').value+' · Live chart';$('jmarket').value=$('symbol').value.split(':').pop();}
+loadChart();$('reload').onclick=loadChart;$('symbol').onchange=loadChart;$('interval').onchange=loadChart;
+function net(){ $('netstatus').textContent=navigator.onLine?'● Online · chart provider may stream live data':'● Offline · live charts and AI need internet';$('netstatus').style.color=navigator.onLine?'#31c795':'#ef747c';}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+$('calc').onclick=()=>{const b=Number($('balance').value),r=Number($('risk').value),e=Number($('entry').value),s=Number($('stop').value),t=Number($('target').value);const out=$('calcresult');if(!(b>0&&r>0&&r<=100&&Number.isFinite(e)&&Number.isFinite(s)&&Number.isFinite(t)&&e!==s&&e!==t)){out.textContent='Please enter a positive balance and risk, plus valid entry, stop-loss and take-profit levels.';return;}const risk=b*r/100,dist=Math.abs(e-s),rewardDist=Math.abs(t-e),ratio=rewardDist/dist;const direction=(t>e&&s<e)||(t<e&&s>e);out.innerHTML='Risk amount: <b>'+risk.toFixed(2)+'</b><br>Potential reward (same units): <b>'+(risk*ratio).toFixed(2)+'</b><br>Risk-to-reward: <b>1 : '+ratio.toFixed(2)+'</b><br><span class="'+(direction?'positive':'negative')+'">'+(direction?'Levels have a conventional risk/reward orientation.':'Check your levels: stop and target may be on the wrong side of entry.')+'</span>';};
+let history=[];
+function addBubble(txt,who){const d=document.createElement('div');d.className='bubble'+(who==='me'?' me':'');d.textContent=txt;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight;}
+async function askAI(message){addBubble(message,'me');const payload={message, symbol:$('symbol').value, timeframe:$('interval').value, observations:$('observations').value};const pending=document.createElement('div');pending.className='bubble';pending.textContent='Thinking…';$('chatlog').appendChild(pending);$('chatlog').scrollTop=$('chatlog').scrollHeight;try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await res.json();if(!res.ok)throw new Error(data.error||'AI service unavailable');pending.textContent=data.reply||'No response received.';}catch(err){pending.textContent='AI is not connected yet: '+err.message+'. Deploy the included server and add your API key on the server to enable online AI chat.';}}
+$('chatform').onsubmit=e=>{e.preventDefault();const v=$('chatinput').value.trim();if(v){$('chatinput').value='';askAI(v);}};
+$('sendanalysis').onclick=()=>{const note=$('observations').value.trim();if(!note){addBubble('Add your observations in the analysis workspace first.','bot');return;}askAI('Please review my technical analysis. Do not invent live prices. Explain strengths, weaknesses and what confirmation is still needed.');};
+function renderJournal(){const list=$('journal');list.innerHTML='';let items=[];try{items=JSON.parse(localStorage.getItem('pt_journal')||'[]')}catch{};items.slice().reverse().forEach(x=>{const d=document.createElement('div');d.className='trade';d.textContent=x.date+' · '+x.market+' · '+x.direction+' · P/L '+Number(x.result).toFixed(2);list.appendChild(d);});if(!items.length)list.textContent='No trades saved yet.';}
+$('savejournal').onclick=()=>{const m=$('jmarket').value.trim(),r=Number($('jresult').value);if(!m||$('jresult').value===''){alert('Enter market and trade result.');return;}let a=[];try{a=JSON.parse(localStorage.getItem('pt_journal')||'[]')}catch{};a.push({date:new Date().toLocaleString(),market:m,direction:$('jdirection').value,result:r});localStorage.setItem('pt_journal',JSON.stringify(a));$('jresult').value='';renderJournal();};renderJournal();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script></body></html>
