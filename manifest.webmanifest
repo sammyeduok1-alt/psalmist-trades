@@ -1,11 +1,10 @@
 {
   "name": "Psalmist Trades",
-  "short_name": "Psalmist Trades",
+  "short_name": "Psalmist",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b111b",
-  "theme_color": "#0b111b",
-  "description": "Live charts, manual trade analysis and AI assistant.",
+  "background_color": "#07130f",
+  "theme_color": "#07130f",
   "icons": [
     {
       "src": "/icon.svg",
