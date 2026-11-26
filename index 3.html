@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130f"><meta name="description" content="Psalmist Trades — your personal trading analysis workspace.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>Psalmist Trades</title>
+<style>
+:root{color-scheme:dark;--bg:#07130f;--surface:#0d1e17;--surface2:#12291f;--surface3:#193629;--line:#254637;--text:#edf8f0;--muted:#9bb5a4;--green:#56d68b;--green2:#a2f0b9;--red:#ff777e;--gold:#d5e9a8;--shadow:0 14px 40px #0005}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--green2)}
+.app{max-width:1500px;margin:auto;min-height:100vh;padding-bottom:86px}
+.topbar{height:76px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#091811;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a5f2b9,#2b9e62);display:grid;place-items:center;color:#062012;font-weight:950;font-size:23px;box-shadow:0 7px 22px #2eac6840}.brand b{letter-spacing:.08em;font-size:14px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.19em}
+.status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 11px}
+main{padding:22px;max-width:1300px;margin:auto}.page{display:none}.page.active{display:block}
+.eyebrow{color:var(--green2);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:7px 0 22px}.pagehead h1{font-size:clamp(25px,4vw,35px);letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);margin:0}
+.card{background:linear-gradient(145deg,#10241a,#0c1b14);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.hero{padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:radial-gradient(ellipse at 90% 20%,#1d5737 0%,transparent 45%),linear-gradient(120deg,#10291c,#0c1b14);overflow:hidden}
+.hero h2{font-size:clamp(23px,4vw,34px);line-height:1.15;max-width:560px;margin:8px 0}.hero p{color:#b5cbbd;max-width:520px}.hero-mark{font-size:92px;color:#a3edb5;opacity:.22;padding:0 20px}
+.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:10px 14px;border-radius:11px;font-weight:700;min-height:42px}.btn.primary{background:linear-gradient(135deg,#a6f0b8,#54cf83);border:0;color:#062113}.btn.ghost{background:transparent}.btn:active{transform:translateY(1px)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.tile{padding:18px;min-height:135px}.tile .icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#1c3b2b;color:var(--green2);font-size:18px;margin-bottom:12px}.tile h3{margin:0 0 4px;font-size:15px}.tile p{margin:0;color:var(--muted);font-size:12px}.tile .arrow{color:var(--green2);float:right;font-size:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px}.pad{padding:18px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.sectiontitle h3{margin:0;font-size:15px}
+.watchrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #20392c}.watchrow:last-child{border:0}.symbol{font-weight:800}.desc{font-size:11px;color:var(--muted)}.tag{font-size:10px;color:var(--green2);background:#1a3c2a;padding:5px 8px;border-radius:20px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar select,.field input,.field select,.field textarea,.chatinput{background:#0a1912;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;min-width:0}.toolbar select{flex:1}.chartframe{height:min(64vh,650px);min-height:390px;background:#08140e;border-radius:0 0 17px 17px;overflow:hidden}.chartframe iframe{width:100%;height:100%;border:0}.chartcap{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.muted{color:var(--muted);font-size:11px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:110px}.field label{font-size:11px;color:var(--muted)}.row{display:flex;gap:9px;flex-wrap:wrap}.result{padding:13px;background:#0a1912;border:1px solid var(--line);border-radius:12px;margin-top:12px;line-height:1.8}.positive{color:var(--green2)}.negative{color:var(--red)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:11px;color:#c8e8d2;border:1px solid #315843;background:#10271b;padding:7px 9px;border-radius:9px}
+.chatpanel{height:calc(100dvh - 230px);min-height:440px;display:flex;flex-direction:column;overflow:hidden}.chatmessages{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:min(850px,92%);white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 15px;border-radius:15px;background:#142a1e;border:1px solid #294a36;line-height:1.55}.bubble.me{align-self:flex-end;background:#24583a;border-color:#347c51}.bubble.bot{align-self:flex-start}.chatbar{padding:13px;border-top:1px solid var(--line);display:flex;gap:9px;background:#0c1d14}.chatinput{flex:1}.chatnote{padding:0 17px 12px;color:var(--muted);font-size:10px}
+.journalform{padding:18px}.journal-list{padding:0 18px 18px}.trade{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.empty{color:var(--muted);padding:14px 0}
+.disclaimer{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid #52603a;background:#1b2416;color:#d7e6b8;font-size:11px}
+.bottomnav{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#091811f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.navinner{width:min(700px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.navbtn{border:0;background:transparent;color:#8eaa99;padding:8px 4px;border-radius:12px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}.navbtn .ni{font-size:19px;line-height:1.2}.navbtn.active{background:#183a27;color:var(--green2)}
+@media(max-width:760px){main{padding:15px}.topbar{height:66px;padding:0 15px}.tiles{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.twocol{grid-template-columns:1fr}.hero{padding:21px}.hero-mark{font-size:62px;padding:0}.chartframe{height:56vh;min-height:370px}.chatpanel{height:calc(100dvh - 205px);min-height:400px}.pagehead{align-items:start;flex-direction:column}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">P</div><div><b>PSALMIST TRADES</b><small>TRADE WITH CLARITY</small></div></div>
+ <div class="status" id="netstatus">● Checking connection</div>
+</header>
+<main>
+<section class="page active" id="homePage">
+ <div class="pagehead"><div><div class="eyebrow">Your trading workspace</div><h1>Good to have you here.</h1><p class="sub">Study the market. Build your plan. Review your decisions.</p></div></div>
+ <div class="card hero"><div><div class="eyebrow">Psalmist Trades</div><h2>Make every trading decision with a plan.</h2><p>Your charts, technical tools, AI trading conversations and journal — organised in one place.</p><button class="btn primary" onclick="showPage('charts')">Open chart workspace&nbsp; →</button></div><div class="hero-mark">⌁</div></div>
+ <div class="tiles">
+  <button class="card tile" onclick="showPage('charts')" style="text-align:left;color:inherit"><span class="arrow">↗</span><div class="icon">⌁</div><h3>Charts & Analysis</h3><p>Explore markets and use chart tools to analyse setups yourself.</p></button>
+  <button class="card tile" onclick="showPage('assistant')" style="text-align:left;color:inherit"><span class="arrow">↗</span><div class="icon">✳</div><h3>AI Assistant</h3><p>Open a dedicated chat to ask questions and review your analysis.</p></button>
+  <button class="card tile" onclick="showPage('journal')" style="text-align:left;color:inherit"><span class="arrow">↗</span><div class="icon">▤</div><h3>Trade Journal</h3><p>Record your trades, results and lessons for future review.</p></button>
+ </div>
+ <div class="grid">
+  <div class="card pad"><div class="sectiontitle"><h3>Markets to watch</h3><span class="tag">Watchlist</span></div>
+   <div class="watchrow"><div><div class="symbol">XAUUSD</div><div class="desc">Gold / US Dollar</div></div><button class="btn" onclick="openMarket('OANDA:XAUUSD')">View chart</button></div>
+   <div class="watchrow"><div><div class="symbol">EURUSD</div><div class="desc">Euro / US Dollar</div></div><button class="btn" onclick="openMarket('OANDA:EURUSD')">View chart</button></div>
+   <div class="watchrow"><div><div class="symbol">GBPUSD</div><div class="desc">Pound / US Dollar</div></div><button class="btn" onclick="openMarket('OANDA:GBPUSD')">View chart</button></div>
+   <div class="watchrow"><div><div class="symbol">BTCUSDT</div><div class="desc">Bitcoin / Tether</div></div><button class="btn" onclick="openMarket('BINANCE:BTCUSDT')">View chart</button></div>
+  </div>
+  <div class="card pad"><div class="sectiontitle"><h3>Trading reminder</h3><span class="tag">Plan first</span></div><p class="sub">Before entering a trade, identify your market bias, entry trigger, invalidation level and target.</p><p class="muted">Use risk management. No indicator or AI response can guarantee a profitable outcome.</p></div>
+ </div>
+</section>
+
+<section class="page" id="chartsPage">
+ <div class="pagehead"><div><div class="eyebrow">Independent analysis</div><h1>Charts & Technical Analysis</h1><p class="sub">Your own workspace for studying price action.</p></div><button class="btn ghost" onclick="showPage('home')">← Home</button></div>
+ <div class="toolbar">
+  <select id="symbol" aria-label="Market"><option value="BINANCE:BTCUSDT">BTCUSDT · Bitcoin</option><option value="BINANCE:ETHUSDT">ETHUSDT · Ethereum</option><option value="OANDA:XAUUSD">XAUUSD · Gold (feed pending)</option><option value="OANDA:EURUSD">EURUSD (feed pending)</option><option value="OANDA:GBPUSD">GBPUSD (feed pending)</option><option value="OANDA:USDJPY">USDJPY (feed pending)</option></select>
+  <select id="interval" aria-label="Timeframe"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="240">4 hours</option><option value="D">1 day</option><option value="W">1 week</option></select>
+  <button class="btn" id="reload">Refresh chart</button>
+ </div>
+ <div class="card"><div class="chartcap"><b id="charttitle">BTCUSDT · Free interactive chart</b><span class="muted" id="chartstatus">Loading market candles…</span></div>
+  <div class="toolbar" style="padding:12px 14px 0"><select id="drawtool" aria-label="Drawing tool"><option value="cursor">Cursor / Move</option><option value="trend">Trendline</option><option value="horizontal">Horizontal line</option><option value="vertical">Vertical line</option><option value="rectangle">Rectangle / Zone</option><option value="fib">Fibonacci retracement</option><option value="brush">Freehand brush</option><option value="long">Long position</option><option value="short">Short position</option></select><button class="btn" id="undoDraw">Undo</button><button class="btn" id="clearDraw">Clear drawings</button></div>
+  <div id="pricechart" style="height:460px;position:relative;touch-action:pan-y"><canvas id="drawinglayer" style="position:absolute;inset:0;width:100%;height:100%;z-index:4;touch-action:none"></canvas></div>
+  <div class="muted" style="padding:10px 14px">Free public Binance candle feed for BTC/ETH. Drawing tools are built into Psalmist Trades; drawings save on this device. Forex and gold data feeds will need a separate free provider integration.</div></div>
+ <div class="twocol">
+  <div class="card pad"><div class="sectiontitle"><h3>Tools to explore</h3><span class="tag">Chart indicators</span></div><p class="sub">Open the chart's Indicators menu and drawing toolbar to add these to your chart. Availability depends on TradingView.</p><div class="chips" style="margin-top:13px"><span class="chip">RSI</span><span class="chip">MACD</span><span class="chip">EMA / SMA</span><span class="chip">Bollinger Bands</span><span class="chip">Volume</span><span class="chip">Trendlines</span><span class="chip">Fibonacci</span><span class="chip">Support & Resistance</span></div></div>
+  <div class="card pad"><div class="sectiontitle"><h3>My chart observations</h3><span class="tag">Your notes</span></div><div class="field"><label>Write what you see on the chart</label><textarea id="observations" rows="5" placeholder="Example: Price is making higher highs and has returned to a previous demand zone..."></textarea></div><button class="btn primary" id="sendanalysis" style="width:100%;margin-top:10px">Discuss my analysis with AI</button><p class="muted">Your notes and selected market/timeframe are sent to the AI. The AI does not automatically read the chart's live candle feed.</p></div>
+ </div>
+ <div class="card pad" style="margin-top:14px"><div class="sectiontitle"><h3>Risk & Reward Calculator</h3><span class="tag">Manual planning</span></div><div class="row"><div class="field"><label>Account balance</label><input id="balance" type="number" value="1000" min="0"></div><div class="field"><label>Risk (%)</label><input id="risk" type="number" value="1" min=".01" max="100" step=".1"></div><div class="field"><label>Entry price</label><input id="entry" type="number" step="any" placeholder="Entry"></div><div class="field"><label>Stop loss</label><input id="stop" type="number" step="any" placeholder="Stop loss"></div><div class="field"><label>Take profit</label><input id="target" type="number" step="any" placeholder="Take profit"></div></div><button class="btn primary" id="calc" style="margin-top:12px">Calculate risk & reward</button><div class="result" id="calcresult">Enter your levels to calculate the risk amount, potential reward and risk-to-reward ratio.</div></div>
+ <div class="disclaimer">Crypto candle data is provided by Binance public market endpoints. Forex and Gold require a separate data provider. Drawing annotations are stored locally in this browser.</div>
+</section>
+
+<section class="page" id="assistantPage">
+ <div class="pagehead"><div><div class="eyebrow">Your trading companion</div><h1>AI Trading Assistant</h1><p class="sub">A dedicated space for trading questions, learning and reviewing your analysis.</p></div><button class="btn ghost" onclick="showPage('home')">← Home</button></div>
+ <div class="card chatpanel"><div class="chartcap"><div><b>Psalmist AI</b><div class="muted">Forex · Gold · Crypto · Trading education</div></div><span class="tag">Online when connected</span></div>
+  <div class="chatmessages" id="chatlog"><div class="bubble bot">Welcome to Psalmist Trades. Ask me about trading concepts, indicators, risk management or share your market observations for review. I will be clear about uncertainty and won't invent live prices.</div></div>
+  <form class="chatbar" id="chatform"><input class="chatinput" id="chatinput" placeholder="Ask your trading question…" aria-label="Message AI assistant"><button class="btn primary">Send</button></form>
+  <div class="chatnote">AI responses are educational, not guaranteed trading signals. This assistant only receives the details you type and the selected chart context; live candle-data integration is a separate upgrade.</div>
+ </div>
+</section>
+
+<section class="page" id="journalPage">
+ <div class="pagehead"><div><div class="eyebrow">Review your process</div><h1>Trade Journal</h1><p class="sub">Save your trades and keep track of what you learn.</p></div><button class="btn ghost" onclick="showPage('home')">← Home</button></div>
+ <div class="card journalform"><div class="sectiontitle"><h3>Record a trade</h3><span class="tag">Saved on this device</span></div><div class="row"><div class="field"><label>Market</label><input id="jmarket" value="XAUUSD"></div><div class="field"><label>Direction</label><select id="jdirection"><option>Buy</option><option>Sell</option></select></div><div class="field"><label>Result / P&L</label><input id="jresult" type="number" step="any" placeholder="e.g. 25 or -10"></div></div><div class="field" style="margin-top:10px"><label>Lesson / notes (optional)</label><textarea id="jnotes" rows="3" placeholder="What went well? What would you improve?"></textarea></div><button class="btn primary" id="savejournal" style="margin-top:12px">Save trade</button></div>
+ <div class="card" style="margin-top:14px"><div class="pad sectiontitle"><h3>Previous entries</h3><button class="btn" id="clearjournal">Clear journal</button></div><div class="journal-list" id="journal"></div></div>
+ <p class="muted">Journal entries are stored in this browser on this device. Clearing browser data may remove them.</p>
+</section>
+</main>
+</div>
+<nav class="bottomnav"><div class="navinner">
+ <button class="navbtn active" data-page="home"><span class="ni">⌂</span>Home</button>
+ <button class="navbtn" data-page="charts"><span class="ni">⌁</span>Charts</button>
+ <button class="navbtn" data-page="assistant"><span class="ni">✳</span>AI Assistant</button>
+ <button class="navbtn" data-page="journal"><span class="ni">▤</span>Journal</button>
+</div></nav>
+<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(name+'Page').classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='charts'){requestAnimationFrame(()=>{if(!ptChart)loadChart();else resizeChart();});}}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openMarket(symbol){$('symbol').value=symbol;loadChart();showPage('charts');}
+let ptChart, candleSeries, drawItems=[], draft=null, drawing=false, brushPoints=[];
+const canvas=$('drawinglayer'), ctx=canvas.getContext('2d');
+function saveDrawings(){try{localStorage.setItem('pt_draw_'+$('symbol').value,JSON.stringify(drawItems));}catch{}}
+function resizeLayer(){const r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);paintDrawings();}
+function xy(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+function paintDrawings(){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);const draw=(it)=>{if(!it)return;ctx.lineWidth=2;ctx.strokeStyle='#9cf0b6';ctx.fillStyle='#9cf0b622';ctx.setLineDash([]);const a=it.a,b=it.b;if(it.type==='brush'){ctx.beginPath();it.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();return;}if(it.type==='horizontal'||it.type==='vertical'){ctx.beginPath();ctx.moveTo(it.type==='horizontal'?0:a.x,it.type==='horizontal'?a.y:0);ctx.lineTo(it.type==='horizontal'?r.width:a.x,it.type==='horizontal'?a.y:r.height);ctx.stroke();return;}if(it.type==='trend'||it.type==='long'||it.type==='short'){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();if(it.type==='long'||it.type==='short'){ctx.setLineDash([5,4]);ctx.strokeStyle=it.type==='long'?'#56d68b':'#ff777e';ctx.strokeRect(a.x,Math.min(a.y,b.y),Math.abs(b.x-a.x),Math.abs(b.y-a.y));ctx.setLineDash([]);}return;}if(it.type==='rectangle'){ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);return;}if(it.type==='fib'){const top=Math.min(a.y,b.y),bot=Math.max(a.y,b.y);[0,.236,.382,.5,.618,.786,1].forEach(f=>{const y=top+(bot-top)*f;ctx.beginPath();ctx.moveTo(Math.min(a.x,b.x),y);ctx.lineTo(Math.max(a.x,b.x),y);ctx.stroke();ctx.fillStyle='#c6e8cf';ctx.font='10px sans-serif';ctx.fillText((1-f).toFixed(3),Math.max(a.x,b.x)-38,y-3);});}};drawItems.forEach(draw);draw(draft);}
+canvas.addEventListener('pointerdown',e=>{const t=$('drawtool').value;if(t==='cursor')return;canvas.setPointerCapture(e.pointerId);const p=xy(e);drawing=true;if(t==='brush'){brushPoints=[p];draft={type:'brush',points:brushPoints};}else{draft={type:t,a:p,b:p};}paintDrawings();});
+canvas.addEventListener('pointermove',e=>{if(!drawing||!draft)return;const p=xy(e);if(draft.type==='brush')brushPoints.push(p);else draft.b=p;paintDrawings();});
+function finishDraw(){if(!drawing)return;drawing=false;if(draft){drawItems.push(JSON.parse(JSON.stringify(draft)));draft=null;saveDrawings();paintDrawings();}}
+canvas.addEventListener('pointerup',finishDraw);canvas.addEventListener('pointercancel',finishDraw);
+$('undoDraw').onclick=()=>{drawItems.pop();saveDrawings();paintDrawings();};$('clearDraw').onclick=()=>{if(confirm('Remove all drawings for this market?')){drawItems=[];saveDrawings();paintDrawings();}};
+let chartResizeObserver=null, liveTimer=null, lastLoadedKey='';
+function resizeChart(){if(!ptChart)return;const cv=$('pricechart');const w=Math.max(300,cv.clientWidth||cv.getBoundingClientRect().width||300);ptChart.applyOptions({width:w,height:460});resizeLayer();}
+async function loadChart(){
+ const cv=$('pricechart');
+ if(!$('chartsPage').classList.contains('active'))return;
+ const sym=$('symbol').value.split(':').pop();
+ $('charttitle').textContent=sym+' · Free interactive chart';$('jmarket').value=sym;
+ drawItems=[];try{drawItems=JSON.parse(localStorage.getItem('pt_draw_'+$('symbol').value)||'[]')}catch{}
+ if(!['BTCUSDT','ETHUSDT'].includes(sym)){
+   if(ptChart){ptChart.remove();ptChart=null;}
+   $('chartstatus').textContent='Free live candle feed is currently available for BTCUSDT and ETHUSDT. Forex and Gold need a separate data provider.';
+   const layer=$('drawinglayer');layer.width=Math.max(1,cv.clientWidth);layer.height=460;paintDrawings();return;
+ }
+ if(!window.LightweightCharts){$('chartstatus').textContent='Chart library did not load. Check your internet connection and refresh.';return;}
+ if(ptChart){ptChart.remove();ptChart=null;}
+ const width=Math.max(300,cv.clientWidth||300);
+ ptChart=LightweightCharts.createChart(cv,{width,height:460,layout:{background:{color:'#08140e'},textColor:'#a9c4b3'},grid:{vertLines:{color:'#183326'},horzLines:{color:'#183326'}},rightPriceScale:{borderColor:'#254637'},timeScale:{borderColor:'#254637',timeVisible:true},crosshair:{mode:0}});
+ candleSeries=ptChart.addSeries(LightweightCharts.CandlestickSeries,{upColor:'#56d68b',downColor:'#ff777e',borderVisible:false,wickUpColor:'#56d68b',wickDownColor:'#ff777e'});
+ $('chartstatus').textContent='Loading free public candle data…';
+ const intervalMap={'1':'1m','5':'5m','15':'15m','30':'30m','60':'1h','240':'4h','D':'1d','W':'1w'};
+ async function refreshCandles(){
+   const res=await fetch('https://api.binance.com/api/v3/klines?symbol='+sym+'&interval='+(intervalMap[$('interval').value]||'15m')+'&limit=300',{cache:'no-store'});
+   if(!res.ok)throw new Error('Market data request failed ('+res.status+')');
+   const rows=await res.json();
+   candleSeries.setData(rows.map(k=>({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4]})));
+   ptChart.timeScale().fitContent();
+ }
+ try{await refreshCandles();$('chartstatus').textContent='Connected · free Binance crypto candles · updates every 15 seconds';}
+ catch(err){$('chartstatus').textContent='Could not load live candles: '+err.message+'. Try Refresh or check your connection.';}
+ if(liveTimer)clearInterval(liveTimer);
+ liveTimer=setInterval(async()=>{try{const res=await fetch('https://api.binance.com/api/v3/klines?symbol='+sym+'&interval='+(intervalMap[$('interval').value]||'15m')+'&limit=2',{cache:'no-store'});if(!res.ok)return;const rows=await res.json();const k=rows[rows.length-1];if(k)candleSeries.update({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4]});}catch{}},15000);
+ const layer=$('drawinglayer');resizeLayer();
+ if(chartResizeObserver)chartResizeObserver.disconnect();
+ chartResizeObserver=new ResizeObserver(()=>resizeChart());chartResizeObserver.observe(cv);
+}
+$('reload').onclick=loadChart;$('symbol').onchange=loadChart;$('interval').onchange=loadChart;window.addEventListener('resize',()=>{if($('chartsPage').classList.contains('active'))resizeChart();});
+function net(){$('netstatus').textContent=navigator.onLine?'● Online':'● Offline';$('netstatus').style.color=navigator.onLine?'var(--green2)':'var(--red)';}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+$('calc').onclick=()=>{const b=+$('balance').value,r=+$('risk').value,e=+$('entry').value,s=+$('stop').value,t=+$('target').value,o=$('calcresult');if(!(b>0&&r>0&&r<=100&&Number.isFinite(e)&&Number.isFinite(s)&&Number.isFinite(t)&&e!==s&&e!==t)){o.textContent='Enter a positive balance and risk, plus valid entry, stop-loss and take-profit levels.';return;}const risk=b*r/100,ratio=Math.abs(t-e)/Math.abs(e-s),correct=(t>e&&s<e)||(t<e&&s>e);o.innerHTML='Risk amount: <b>'+risk.toFixed(2)+'</b><br>Potential reward (same units): <b>'+(risk*ratio).toFixed(2)+'</b><br>Risk-to-reward: <b>1 : '+ratio.toFixed(2)+'</b><br><span class="'+(correct?'positive':'negative')+'">'+(correct?'Levels have a conventional risk/reward orientation.':'Check your levels: stop and target may be on the wrong side of entry.')+'</span>';};
+function addBubble(txt,who){const d=document.createElement('div');d.className='bubble '+(who==='me'?'me':'bot');d.textContent=txt;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight;}
+async function askAI(message){addBubble(message,'me');const pending=document.createElement('div');pending.className='bubble bot';pending.textContent='Thinking…';$('chatlog').appendChild(pending);$('chatlog').scrollTop=$('chatlog').scrollHeight;try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,symbol:$('symbol').value,timeframe:$('interval').value,observations:$('observations').value})});const data=await res.json();if(!res.ok)throw new Error(data.error||'AI service unavailable');pending.textContent=data.reply||'No response received.';}catch(err){pending.textContent='The AI service is not connected yet: '+err.message+'. The chat page is ready, but the secure AI endpoint must be configured and deployed.';}}
+$('chatform').onsubmit=e=>{e.preventDefault();const v=$('chatinput').value.trim();if(v){$('chatinput').value='';askAI(v);}};
+$('sendanalysis').onclick=()=>{const note=$('observations').value.trim();if(!note){alert('Add your chart observations first.');return;}showPage('assistant');askAI('Please review my technical analysis for '+$('symbol').value+' on the '+$('interval').value+' timeframe. My observations: '+note+'. Explain strengths, weaknesses and what confirmation is still needed. Do not invent live prices.');};
+function renderJournal(){const list=$('journal');list.innerHTML='';let items=[];try{items=JSON.parse(localStorage.getItem('pt_journal')||'[]')}catch{};items.slice().reverse().forEach(x=>{const d=document.createElement('div');d.className='trade';const title=document.createElement('b');title.textContent=x.date+' · '+x.market+' · '+x.direction+' · P/L '+Number(x.result).toFixed(2);d.appendChild(title);if(x.notes){const p=document.createElement('div');p.className='muted';p.textContent=x.notes;d.appendChild(p)}list.appendChild(d)});if(!items.length)list.innerHTML='<div class="empty">No trades saved yet.</div>';}
+$('savejournal').onclick=()=>{const m=$('jmarket').value.trim(),v=$('jresult').value;if(!m||v===''){alert('Enter a market and trade result.');return;}let a=[];try{a=JSON.parse(localStorage.getItem('pt_journal')||'[]')}catch{};a.push({date:new Date().toLocaleString(),market:m,direction:$('jdirection').value,result:Number(v),notes:$('jnotes').value.trim()});localStorage.setItem('pt_journal',JSON.stringify(a));$('jresult').value='';$('jnotes').value='';renderJournal();};
+$('clearjournal').onclick=()=>{if(confirm('Clear all journal entries stored on this device?')){localStorage.removeItem('pt_journal');renderJournal();}};renderJournal();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body></html>
